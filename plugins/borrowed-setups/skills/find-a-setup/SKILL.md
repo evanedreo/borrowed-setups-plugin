@@ -17,7 +17,7 @@ Recommend at most three setups from the Borrowed setups directory that fit what 
    ```
 
    It reads `data/people.json` and `data/skills.json` locally. It makes no network calls, so the user's task never leaves their machine. If Python is unavailable, read `data/people.json` yourself and apply the same ranking: fit first, then evidence level (independent > author > none), then stars.
-3. Drop any pick that plainly doesn't fit the user's task, then present the rest, in this order for each pick: person and setup, why they're credible, what the evidence says, the strongest critical take if there is one, and the install commands.
+3. Drop any pick that plainly doesn't fit the user's task, then present the rest, in this order for each pick: person and setup, why they're credible, what the evidence says, the safety check (always mention an open security report first and plainly), the strongest critical take if there is one, and the install commands.
 4. If the matcher reports no good match, say so plainly and suggest describing the task differently. Do not stretch a weak match into a recommendation.
 
 ## Rules

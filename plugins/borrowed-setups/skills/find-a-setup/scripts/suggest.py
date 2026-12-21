@@ -112,7 +112,7 @@ def main():
         top = max(r[0] for r in ranked)
         ranked = [r for r in ranked if r[0] >= top / 2]
     # Fit first (grouped so a much better fit wins), then evidence, then popularity.
-    ranked.sort(key=lambda r: (round(r[0] / 2), r[1], r[2]), reverse=True)
+    ranked.sort(key=lambda r: (round(r[0] / 2), (r[3].get("safety") or {}).get("level") != "caution", r[1], r[2]), reverse=True)
 
     if not ranked:
         print(f"No good match in the directory for: {task}")
@@ -120,7 +120,7 @@ def main():
         return 0
 
     print(f"Task: {task}")
-    print(f"Matched {len(ranked)} setup(s); showing {min(limit, len(ranked))}. Ranked by fit, then evidence, then stars.\n")
+    print(f"Matched {len(ranked)} setup(s); showing {min(limit, len(ranked))}. Ranked by fit, then safety, then evidence, then stars.\n")
     for f, _, _, p in ranked[:limit]:
         ev = p.get("evidence") or {}
         print(f"## {p['name']} — {p['setup']}  ({p.get('stars', '?')} stars, github.com/{p['repo']})")
@@ -134,6 +134,12 @@ def main():
         print(f"Evidence: {summ}" if summ.startswith(("No solid", "No published", "No test", "No controlled")) else f"Evidence: {label}. {summ}")
         for it in (ev.get("items") or [])[:1]:
             print(f"  Source: {it['url']}")
+        sf = p.get("safety") or {}
+        if sf.get("level"):
+            lab = {"clear": "No known issues", "review": "Read before installing", "caution": "OPEN SECURITY REPORT"}[sf["level"]]
+            print(f"Safety: {lab}. {sf.get('summary', '')}")
+            for r in [r for r in sf.get("reports", []) if r.get("status") == "open"][:1]:
+                print(f"  Open report: {r['text']} ({r['url']})")
         against = [t for t in p.get("takes", []) if t.get("side") == "against"]
         if against:
             print(f"Critical take: {against[0]['text']} ({against[0].get('who', '')}, {against[0]['url']})")

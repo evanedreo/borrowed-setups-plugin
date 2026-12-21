@@ -1,6 +1,6 @@
 # Borrowed setups for Claude Code
 
-Ask Claude for a skill or setup for a task, and get two or three credible options from the Borrowed setups directory. Each comes with who made it and why they're worth listening to, whether there's evidence it actually helps, the strongest criticism, and the install commands.
+Ask Claude for a skill or setup for a task, and get two or three credible options from the Borrowed setups directory. Each comes with who made it and why they're worth listening to, whether there's evidence it actually helps, a safety check of the repo, the strongest criticism, and the install commands.
 
 ## Install
 
@@ -26,8 +26,9 @@ Matching runs on your computer against a copy of the directory bundled with the 
 ## How suggestions are ranked
 
 1. Fit with the task.
-2. Evidence that the setup improves results: tested independently, then tested by its author, then no solid test.
-3. GitHub stars, only as a tie-breaker.
+2. Safety: setups with an open security report drop below the rest.
+3. Evidence that the setup improves results: tested independently, then tested by its author, then no solid test.
+4. GitHub stars, only as a tie-breaker.
 
 ## Updating the data
 
