@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "30 15 * * *"   # daily, after the site's refresh, against the live directory
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every setup is shortlisted for its requests (bundled data)
+        run: python3 tests/run_tests.py
+      - name: Same check against today's live directory
+        run: python3 tests/run_tests.py --live

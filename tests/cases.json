@@ -1,0 +1,656 @@
+[
+ {
+  "q": "what setup does garry tan use for shipping code with claude",
+  "mode": "ask",
+  "expect": [
+   "garrytan"
+  ]
+ },
+ {
+  "q": "is there a skill that pushes back on my startup idea before I start building",
+  "mode": "ask",
+  "expect": [
+   "garrytan",
+   "mattpocock"
+  ]
+ },
+ {
+  "q": "can you QA my web app in a real browser and fix whatever breaks",
+  "mode": "task",
+  "expect": [
+   "garrytan",
+   "addyosmani"
+  ]
+ },
+ {
+  "q": "skill that grills me with questions until my plan has no holes",
+  "mode": "ask",
+  "expect": [
+   "mattpocock"
+  ]
+ },
+ {
+  "q": "what does the total typescript guy use for claude",
+  "mode": "ask",
+  "expect": [
+   "mattpocock"
+  ]
+ },
+ {
+  "q": "before we code this feature can you interview me so we agree on the plan and the domain language",
+  "mode": "task",
+  "expect": [
+   "mattpocock",
+   "obra",
+   "garrytan"
+  ]
+ },
+ {
+  "q": "workflow for building features with subagents that has real evidence it works",
+  "mode": "ask",
+  "expect": [
+   "obra"
+  ]
+ },
+ {
+  "q": "help me brainstorm a spec for a habit tracker app and then write an implementation plan",
+  "mode": "task",
+  "expect": [
+   "obra",
+   "mattpocock",
+   "snarktank",
+   "garrytan",
+   "phuryn",
+   "addyosmani"
+  ]
+ },
+ {
+  "q": "any skill for systematic debugging that finds the root cause first",
+  "mode": "ask",
+  "expect": [
+   "obra",
+   "dcramer"
+  ]
+ },
+ {
+  "q": "skills for web performance and accessibility checks",
+  "mode": "ask",
+  "expect": [
+   "addyosmani",
+   "irvinebroque"
+  ]
+ },
+ {
+  "q": "can you check my site for accessibility problems and slow load times",
+  "mode": "task",
+  "expect": [
+   "addyosmani",
+   "irvinebroque"
+  ]
+ },
+ {
+  "q": "senior engineer quality gates from spec all the way to ship",
+  "mode": "ask",
+  "expect": [
+   "addyosmani",
+   "garrytan"
+  ]
+ },
+ {
+  "q": "how do I give claude a markdown memory that persists between sessions",
+  "mode": "ask",
+  "expect": [
+   "poteto",
+   "affaan-m"
+  ]
+ },
+ {
+  "q": "run coding agents through skill based pipelines",
+  "mode": "ask",
+  "expect": [
+   "poteto"
+  ]
+ },
+ {
+  "q": "one giant harness with tons of subagents, hooks and commands",
+  "mode": "ask",
+  "expect": [
+   "affaan-m",
+   "wshobson"
+  ]
+ },
+ {
+  "q": "the everything claude code setup",
+  "mode": "ask",
+  "expect": [
+   "affaan-m"
+  ]
+ },
+ {
+  "q": "karpathy's rules for coding with claude",
+  "mode": "ask",
+  "expect": [
+   "forrestchang"
+  ]
+ },
+ {
+  "q": "write me a CLAUDE.md that stops claude from overcomplicating simple changes",
+  "mode": "task",
+  "expect": [
+   "forrestchang",
+   "harperreed"
+  ]
+ },
+ {
+  "q": "official anthropic skills",
+  "mode": "ask",
+  "expect": [
+   "anthropics"
+  ]
+ },
+ {
+  "q": "can you help me make an excel spreadsheet for my monthly budget",
+  "mode": "task",
+  "expect": [
+   "anthropics"
+  ]
+ },
+ {
+  "q": "I want to create my own custom skill for summarizing meeting transcripts, can you help me write it",
+  "mode": "task",
+  "expect": [
+   "anthropics"
+  ]
+ },
+ {
+  "q": "turn this quarterly report into a powerpoint for my boss",
+  "mode": "task",
+  "expect": [
+   "anthropics",
+   "op7418",
+   "JimLiu",
+   "alchaincyf"
+  ]
+ },
+ {
+  "q": "help me organize my obsidian vault into folders and link related notes",
+  "mode": "task",
+  "expect": [
+   "kepano"
+  ]
+ },
+ {
+  "q": "skill so claude understands obsidian canvas and bases files",
+  "mode": "ask",
+  "expect": [
+   "kepano"
+  ]
+ },
+ {
+  "q": "someone's dotfiles with a fun opinionated claude.md I can borrow from",
+  "mode": "ask",
+  "expect": [
+   "harperreed"
+  ]
+ },
+ {
+  "q": "can you polish the design of this page, it looks bland and generic",
+  "mode": "task",
+  "expect": [
+   "pbakaus",
+   "Leonxlnx",
+   "viettranx",
+   "emilkowalski"
+  ]
+ },
+ {
+  "q": "skill that detects generic AI-looking frontend design",
+  "mode": "ask",
+  "expect": [
+   "pbakaus",
+   "Leonxlnx"
+  ]
+ },
+ {
+  "q": "help me design a landing page for my yoga studio",
+  "mode": "task",
+  "expect": [
+   "Leonxlnx",
+   "pbakaus",
+   "viettranx",
+   "alchaincyf",
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "art direction skill so my pages stop looking like every other AI site",
+  "mode": "ask",
+  "expect": [
+   "Leonxlnx",
+   "pbakaus"
+  ]
+ },
+ {
+  "q": "can you add smooth animations to my modal and dropdown menu",
+  "mode": "task",
+  "expect": [
+   "emilkowalski"
+  ]
+ },
+ {
+  "q": "skill for motion design and knowing when to animate",
+  "mode": "ask",
+  "expect": [
+   "emilkowalski"
+  ]
+ },
+ {
+  "q": "make me a clean diagram of our system architecture",
+  "mode": "task",
+  "expect": [
+   "cathrynlavery"
+  ]
+ },
+ {
+  "q": "can you convert this mermaid flowchart into a nicer looking diagram",
+  "mode": "task",
+  "expect": [
+   "cathrynlavery"
+  ]
+ },
+ {
+  "q": "skill to build animated web slide decks",
+  "mode": "ask",
+  "expect": [
+   "zarazhangrui",
+   "op7418",
+   "JimLiu",
+   "alchaincyf"
+  ]
+ },
+ {
+  "q": "make me an animated html slide deck for my conference talk",
+  "mode": "task",
+  "expect": [
+   "op7418",
+   "JimLiu",
+   "alchaincyf"
+  ],
+  "never": [
+   "zarazhangrui"
+  ]
+ },
+ {
+  "q": "I want to send an email to a potential client, a bakery owner, offering to redo their website. can you help me draft it?",
+  "mode": "task",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "write SEO friendly copy for my pricing page",
+  "mode": "task",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "marketing skills for conversion optimization",
+  "mode": "ask",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "can you make my blog post sound less like AI wrote it",
+  "mode": "task",
+  "expect": [
+   "blader"
+  ]
+ },
+ {
+  "q": "rewrite this paragraph so it doesn't sound so robotic",
+  "mode": "task",
+  "expect": [
+   "blader"
+  ]
+ },
+ {
+  "q": "research what people on reddit and X are saying about the new iphone this month",
+  "mode": "task",
+  "expect": [
+   "mvanhorn"
+  ]
+ },
+ {
+  "q": "skill that summarizes recent social media buzz about a topic",
+  "mode": "ask",
+  "expect": [
+   "mvanhorn"
+  ]
+ },
+ {
+  "q": "help me write a PRD for a dog walking app",
+  "mode": "task",
+  "expect": [
+   "phuryn",
+   "snarktank"
+  ]
+ },
+ {
+  "q": "can you create a go-to-market strategy for my SaaS product",
+  "mode": "task",
+  "expect": [
+   "phuryn",
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "translate this article to Chinese and make a cover image for it",
+  "mode": "task",
+  "expect": [
+   "JimLiu"
+  ]
+ },
+ {
+  "q": "make xiaohongshu image cards for my skincare product",
+  "mode": "task",
+  "expect": [
+   "JimLiu"
+  ]
+ },
+ {
+  "q": "create an infographic from this survey data",
+  "mode": "task",
+  "expect": [
+   "JimLiu"
+  ]
+ },
+ {
+  "q": "design app store screenshots for my meditation app",
+  "mode": "task",
+  "expect": [
+   "alchaincyf"
+  ]
+ },
+ {
+  "q": "skill that turns one sentence into a finished prototype design",
+  "mode": "ask",
+  "expect": [
+   "alchaincyf"
+  ]
+ },
+ {
+  "q": "make a swiss style html slide deck about our roadmap",
+  "mode": "task",
+  "expect": [
+   "op7418"
+  ]
+ },
+ {
+  "q": "can you make me a 5-slide pitch deck outline for my coffee subscription startup",
+  "mode": "task",
+  "expect": [
+   "op7418",
+   "JimLiu",
+   "alchaincyf",
+   "anthropics"
+  ]
+ },
+ {
+  "q": "design library with ui styles, color palettes and font pairings",
+  "mode": "ask",
+  "expect": [
+   "viettranx"
+  ]
+ },
+ {
+  "q": "help me pick a color palette and typography for my app",
+  "mode": "task",
+  "expect": [
+   "viettranx",
+   "pbakaus",
+   "Leonxlnx"
+  ]
+ },
+ {
+  "q": "make a video with animated captions using code",
+  "mode": "task",
+  "expect": [
+   "JonnyBurger"
+  ]
+ },
+ {
+  "q": "help me render an explainer video in remotion",
+  "mode": "task",
+  "expect": [
+   "JonnyBurger"
+  ]
+ },
+ {
+  "q": "build a react native app with expo router",
+  "mode": "task",
+  "expect": [
+   "ide"
+  ]
+ },
+ {
+  "q": "help me ship an update to my iOS and android app",
+  "mode": "task",
+  "expect": [
+   "ide"
+  ]
+ },
+ {
+  "q": "review my pull request for bugs before I merge it",
+  "mode": "task",
+  "expect": [
+   "dcramer",
+   "steipete",
+   "garrytan",
+   "addyosmani",
+   "t3dotgg",
+   "obra"
+  ]
+ },
+ {
+  "q": "skills sentry engineers use for code review",
+  "mode": "ask",
+  "expect": [
+   "dcramer"
+  ]
+ },
+ {
+  "q": "audit my solidity smart contract for vulnerabilities",
+  "mode": "task",
+  "expect": [
+   "dguido"
+  ]
+ },
+ {
+  "q": "can you do a security review of my login code",
+  "mode": "task",
+  "expect": [
+   "dguido",
+   "dcramer"
+  ]
+ },
+ {
+  "q": "hand tasks off to other agents and record proof videos for my PRs",
+  "mode": "ask",
+  "expect": [
+   "steipete"
+  ]
+ },
+ {
+  "q": "babysit my PRs and run a multi-model council",
+  "mode": "ask",
+  "expect": [
+   "t3dotgg"
+  ]
+ },
+ {
+  "q": "theo's claude setup",
+  "mode": "ask",
+  "expect": [
+   "t3dotgg"
+  ]
+ },
+ {
+  "q": "kent c dodds skills",
+  "mode": "ask",
+  "expect": [
+   "kentcdodds"
+  ]
+ },
+ {
+  "q": "autopilot skill that audits and scores my codebase",
+  "mode": "ask",
+  "expect": [
+   "kentcdodds"
+  ]
+ },
+ {
+  "q": "can you run claude in a loop until every item in my PRD is done",
+  "mode": "task",
+  "expect": [
+   "snarktank"
+  ]
+ },
+ {
+  "q": "plugins for backend architecture, CI/CD and cloud infrastructure",
+  "mode": "ask",
+  "expect": [
+   "wshobson"
+  ]
+ },
+ {
+  "q": "help me set up a CI/CD pipeline for my backend",
+  "mode": "task",
+  "expect": [
+   "wshobson"
+  ]
+ },
+ {
+  "q": "analyze this single-cell RNA dataset with anndata",
+  "mode": "task",
+  "expect": [
+   "timothykassis"
+  ]
+ },
+ {
+  "q": "help me design an experiment for my chemistry lab",
+  "mode": "task",
+  "expect": [
+   "timothykassis"
+  ]
+ },
+ {
+  "q": "help me fine-tune a small model on my dataset with TRL",
+  "mode": "task",
+  "expect": [
+   "burtenshaw"
+  ]
+ },
+ {
+  "q": "deploy a gradio demo to hugging face spaces",
+  "mode": "task",
+  "expect": [
+   "burtenshaw"
+  ]
+ },
+ {
+  "q": "build a cloudflare worker that uses durable objects",
+  "mode": "task",
+  "expect": [
+   "irvinebroque"
+  ]
+ },
+ {
+  "q": "help me deploy my api to cloudflare workers",
+  "mode": "task",
+  "expect": [
+   "irvinebroque"
+  ]
+ },
+ {
+  "q": "whats 15% of 80",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "write a haiku about rain for my mom",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "fix the failing test in auth.py, it throws a KeyError",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "add a login page to my react app with email and password",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "what's the weather usually like in tokyo in april",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "can you translate good morning into spanish",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "rename this variable to userCount everywhere in the file",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "explain how promises work in javascript",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "help me plan a weekend trip to lisbon",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "write a cover letter for a marketing coordinator job",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "can you summarize this article for me",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "help me pick a birthday gift for my dad",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "what's a good name for my new cat",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "convert this json file to csv",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "write a short birthday message for my coworker",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "is there a skill for planning vacations",
+  "mode": "ask",
+  "expect": []
+ }
+]

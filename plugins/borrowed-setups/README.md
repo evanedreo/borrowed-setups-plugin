@@ -29,6 +29,23 @@ It never installs anything: you run the commands yourself, after reading the rep
 
 Matching runs on your computer. What you type is never sent anywhere. Once a day the plugin downloads the directory's public data file from https://evanedreo.github.io/borrowed-setups/ so new people and safety updates reach you without reinstalling. Offline, it uses the copy bundled with the plugin. Set `BORROWED_SETUPS_OFFLINE=1` to never download.
 
+## How it works
+
+1. **Shortlist, on your computer.** A small matcher scores every setup in the directory against your message, using names, tags, skill names and descriptions, plus synonyms, and keeps up to four. Setups with an open security report are never shortlisted.
+2. **Claude decides.** The shortlist, with each setup's description, evidence and safety notes, is handed to Claude alongside your message. Claude does your task first. Then it adds a tip only if one setup is clearly built for that kind of work, and otherwise says nothing.
+
+This keeps the judgment with Claude without loading the whole directory into every message, and needs no extra API calls.
+
+## Tests
+
+- `python3 tests/run_tests.py` checks about 90 everyday requests, written in different ways, so that every listed setup lands on the shortlist for the requests it fits. It runs free and offline, and runs on GitHub on every change and daily against the live directory (`--live`).
+- `python3 tests/ai_eval.py` runs each request through a real Claude Code session and checks Claude's final tip, or that it gave none. Each session gets an empty folder and no connectors. This uses real usage: about $4 for all 59 requests.
+
+Latest AI run (Claude Sonnet 5.5, 59 everyday requests):
+- 46 passed.
+- None of the 16 requests that shouldn't get a tip got one.
+- Every miss was a skipped tip, never a wrong one. Most were requests that refer to something not included, like "this paragraph" or "my pull request", so Claude asked for it first.
+
 ## How suggestions are ranked
 
 1. Fit with the task.

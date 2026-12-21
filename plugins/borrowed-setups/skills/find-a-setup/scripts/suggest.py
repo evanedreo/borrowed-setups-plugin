@@ -89,39 +89,115 @@ SYNONYMS = {
     "finetune": ["training", "hugging"], "fine-tune": ["training", "hugging"], "tune": ["training"], "model": ["ai", "training"],
     "ml": ["ai", "data"], "biology": ["science"], "chemistry": ["science"], "statistics": ["science", "data"],
     "mobile": ["expo", "react native"], "ios": ["expo"], "android": ["expo"],
-    "deploy": ["cloudflare", "ship"], "workers": ["cloudflare"],
+    "deploy": ["cloudflare", "ship"], "worker": ["cloudflare"],
+    "excel": ["xlsx", "document"], "spreadsheet": ["xlsx", "document"], "sheet": ["xlsx"], "docx": ["document"],
+    "word": ["docx"], "pdf": ["document"], "pptx": ["slides"], "powerpoint": ["pptx", "slides", "document"],
+    "accessibility": ["a11y", "quality"], "a11y": ["accessibility"], "performance": ["webperf", "web performance"],
+    "slow": ["performance", "webperf"], "lighthouse": ["webperf", "performance"],
+    "palette": ["design", "palettes", "ui"], "color": ["palette", "design"], "colour": ["palette", "design"],
+    "typography": ["type", "design", "font"], "font": ["type", "typography", "design"],
+    "rna": ["science", "biology"], "single-cell": ["science", "anndata"], "genomic": ["science", "biology"],
+    "protein": ["science", "biology"], "molecule": ["science", "chemistry"], "physic": ["science"], "physics": ["science"],
+    "medicine": ["science"], "experiment": ["science", "experimental"], "lab": ["science"],
+    "gradio": ["hugging", "huggingface-gradio"], "space": ["hugging"], "huggingface": ["hugging"], "hf": ["hugging"],
+    "trl": ["training", "hugging"], "transformer": ["hugging"], "transformers": ["hugging"],
+    "robotic": ["humanizer", "writing"], "paragraph": ["writing"], "rewrite": ["writing"], "tone": ["writing"],
+    "twitter": ["research", "social"], "x": ["social"], "buzz": ["research", "social"], "saying": ["research"],
+    "sentiment": ["research"], "infographic": ["media", "illustration"], "illustration": ["media"],
+    "cover": ["media"], "image": ["media"], "comic": ["media"], 
+    "xiaohongshu": ["xhs", "media"], "wechat": ["media"], "screenshot": ["design", "store"],
+    "mermaid": ["diagram", "diagrams"], "flowchart": ["diagram", "diagrams"], "architecture": ["diagram"],
+    "chart": ["diagram"], "modal": ["animation", "motion"], "transition": ["animation", "motion"],
+    "smart": [], "contract": [], "solidity": ["security", "smart-contract"], "pentest": ["security"],
+    "cicd": ["ci", "cd"], "pipeline": ["ci"], "kubernetes": ["infrastructure", "cloud"], "terraform": ["infrastructure", "cloud"],
+    "react-native": ["expo", "mobile"], "durable": ["cloudflare"],
+}
+PHRASES = {
+    "own skill": ["skill-creator"], "custom skill": ["skill-creator"], "new skill": ["skill-creator"],
+    "write a skill": ["skill-creator"], "create a skill": ["skill-creator"], "make a skill": ["skill-creator"],
+    "smart contract": ["smart-contract", "security"], "ci cd": ["ci", "cd", "ci/cd"], "ci/cd": ["ci", "cd"],
+    "react native": ["react-native", "expo", "mobile"], "hugging face": ["hugging", "huggingface"],
+    "app store": ["store", "design"], "multi model": ["multi-model", "council"], "load time": ["performance", "webperf"],
 }
 STOP = set("a an the and or for to of in on with my me i is are be it this that how do does good best some any "
            "setup setups skill skills claude find need want make use using help better like what who people "
            "write code coding small big new look less more page app project work thing things get "
-           "so about say says turn doesnt dont ai sure just really very lot".split())
+           "so about say says turn doesnt dont ai sure just really very lot can you your yours into from will would "
+           "could should please pls our us we them their there here now then than too also all every one two its was "
+           "were been has have had not no yes ok okay hey hi im let lets give show tell know try keep go put take onto "
+           "out up down over under again something anything stuff guy someone somebody which where when why these "
+           "those tool tools nice cool great".split())
+
+
+def stem(w):
+    w = w.strip(".")
+    if w.endswith("'s"):
+        w = w[:-2]
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
+SYNONYMS = {stem(k): v for k, v in SYNONYMS.items()}
 
 
 def words(text):
-    return re.findall(r"[a-z0-9][a-z0-9+#.-]*", text.lower())
+    """Lowercase tokens, plural-normalized. Hyphenated or slashed words also yield their parts."""
+    out = []
+    for w in re.findall(r"[a-z0-9][a-z0-9+#.'/-]*", text.lower()):
+        w = w.strip(".'/-")
+        if not w:
+            continue
+        out.append(stem(w))
+        parts = [x for x in re.split(r"[-/]", w) if x]
+        if len(parts) > 1:
+            out.extend(stem(x) for x in parts)
+    return out
+
+
+SYN_WEIGHT = 0.8  # a word the user typed counts more than one inferred from it
+REWRITES = {"cover letter": "cover-letter", "good morning": "good-morning"}
 
 
 def expand(task):
-    terms = [w for w in words(task) if w not in STOP]
-    out = set(terms)
-    for w in terms:
-        forms = [w] + ([w[:-1]] if w.endswith("s") and len(w) > 3 else [])
-        for f in forms:
-            out.add(f)
-            out.update(SYNONYMS.get(f, []))
+    """Terms for a task: {term: weight}. Typed words weigh 1, inferred synonyms SYN_WEIGHT."""
+    low = task.lower()
+    for a, b in REWRITES.items():
+        low = low.replace(a, b)
+    toks = [stem(w.strip(".'-")) for w in re.findall(r"[a-z0-9][a-z0-9+#.'-]*", low) if w.strip(".'-")]
+    out = {w: 1.0 for w in toks if w not in STOP}
+    # "single cell" also matches "single-cell"; "everything claude code" matches "everything-claude-code"
+    for n in (2, 3):
+        for i in range(len(toks) - n + 1):
+            out.setdefault("-".join(toks[i:i + n]), 1.0)
+    joined = " " + " ".join(toks) + " "
+    inferred = set()
+    for phrase, extra in PHRASES.items():
+        if f" {phrase} " in joined:
+            inferred.update(extra)
+    for w in list(out):
+        inferred.update(SYNONYMS.get(w, []))
+    for w in inferred:
+        w = stem(w)
+        if w not in out:
+            out[w] = SYN_WEIGHT
     return out
 
 
 def fit(terms, fields):
-    """fields: list of (text, weight). Whole-word hits, each term counted once at its best weight."""
+    """terms: {term: weight} or a set. fields: list of (text, weight). Each term counts once, at its best field."""
+    if not isinstance(terms, dict):
+        terms = {t: 1.0 for t in terms}
     score = 0.0
     bags = [(set(words(t)), " " + " ".join(words(t)) + " ", w) for t, w in fields]
-    for term in terms:
+    for term, tw in terms.items():
         best = 0
         for bag, joined, w in bags:
             if term in bag or (" " in term and f" {term} " in joined):
                 best = max(best, w)
-        score += best
+        score += best * tw
     return score
 
 
@@ -140,11 +216,12 @@ def rank(task):
     ranked = []
     for p in people:
         f = fit(terms, [
+            (p.get("name", "") + " " + p.get("handle", ""), 3),
             (" ".join(p.get("tags", [])) + " " + p.get("field", ""), 3),
             (p.get("setup", ""), 3),
-            (" ".join(p.get("skills", [])).replace("/", " ").replace("-", " "), 2),
+            (" ".join(p.get("skills", [])), 3),
             (p.get("about", ""), 2),
-            (p.get("role", ""), 1),
+            (p.get("role", ""), 2),
         ])
         if f >= 3:
             lvl = (p.get("evidence") or {}).get("level", "none")
