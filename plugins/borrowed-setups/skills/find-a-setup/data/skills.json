@@ -16,5 +16,5 @@
   {"name": "skill-creator", "repo": "anthropics/skills", "about": "Creates, edits and evaluates new skills, so you can write your own.", "install": "/plugin install example-skills@anthropic-agent-skills"},
   {"name": "frontend-design", "repo": "anthropics/skills", "about": "Steers UI work away from template looks toward a distinctive visual design.", "install": "/plugin install example-skills@anthropic-agent-skills"},
   {"name": "pdf · docx · xlsx · pptx", "repo": "anthropics/skills", "about": "Read, create and edit PDF, Word, Excel and PowerPoint files.", "install": "/plugin install document-skills@anthropic-agent-skills"},
-  {"name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "about": "Four coding principles inspired by Andrej Karpathy, as one skill.", "install": "/plugin install andrej-karpathy-skills@karpathy-skills"}
+  {"name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "about": "Four coding principles inspired by Andrej Karpathy, as one skill.", "install": ["/plugin marketplace add multica-ai/andrej-karpathy-skills", "/plugin install andrej-karpathy-skills@karpathy-skills"]}
 ]

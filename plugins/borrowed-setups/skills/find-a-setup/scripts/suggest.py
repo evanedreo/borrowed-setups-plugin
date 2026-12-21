@@ -157,7 +157,9 @@ def main():
     if extra:
         print("Also in the directory (single skills):")
         for k in extra:
-            print(f"  {k['name']} (github.com/{k['repo']}): {k.get('about', '')}  Install: {k.get('install', '')}")
+            inst = k.get("install") or []
+            inst = " then ".join(inst) if isinstance(inst, list) else inst
+            print(f"  {k['name']} (github.com/{k['repo']}): {k.get('about', '')}  Install: {inst}")
         print()
     print("Reminder: skills are instructions Claude follows, and some run scripts. Read the repo before installing, "
           "and start with one setup rather than several.")

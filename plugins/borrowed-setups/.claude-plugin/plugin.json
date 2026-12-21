@@ -1,6 +1,6 @@
 {
   "name": "borrowed-setups",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find Claude skills and setups from credible people for the task at hand, ranked by fit and by evidence that they help. Suggests only; never installs anything.",
   "author": { "name": "Borrowed setups" },
   "license": "MIT",
