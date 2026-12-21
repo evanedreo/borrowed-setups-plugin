@@ -136,7 +136,7 @@ def main():
             print(f"  Source: {it['url']}")
         sf = p.get("safety") or {}
         if sf.get("level"):
-            lab = {"clear": "No known issues", "review": "Read before installing", "caution": "OPEN SECURITY REPORT"}[sf["level"]]
+            lab = {"clear": "No known issues", "review": "No known issues (read before installing)", "caution": "UNSAFE (open security report)"}[sf["level"]]
             print(f"Safety: {lab}. {sf.get('summary', '')}")
             for r in [r for r in sf.get("reports", []) if r.get("status") == "open"][:1]:
                 print(f"  Open report: {r['text']} ({r['url']})")
