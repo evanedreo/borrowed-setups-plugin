@@ -17,11 +17,17 @@ Just ask, for example:
 - "What should I install for test-driven development?"
 - "How do good designers set up Claude?"
 
-It only speaks up when you ask about skills or setups. It never installs anything: you run the commands yourself, after reading the repo.
+It also helps while you work. When you ask Claude to do something a listed setup is built for, such as drafting an outreach email, making a blog post sound human, or designing a landing page, Claude does the task in full and then adds one optional line:
+
+> Tip: if you write emails like this often, Corey Haines's Marketing Skills setup is built for it (tested by its author). Want the install command?
+
+Tips appear only for a strong match with no open security report. You get at most one tip per setup and two per session, and none for quick questions or everyday coding. To turn tips off, set `BORROWED_SETUPS_TIPS=off` in your environment.
+
+It never installs anything: you run the commands yourself, after reading the repo. Installing many skills at once crowds Claude's context and can make results worse, so add the one or two you actually use.
 
 ## Privacy
 
-Matching runs on your computer against a copy of the directory bundled with the plugin. Your task description is not sent anywhere.
+Matching runs on your computer. What you type is never sent anywhere. Once a day the plugin downloads the directory's public data file from https://evanedreo.github.io/borrowed-setups/ so new people and safety updates reach you without reinstalling. Offline, it uses the copy bundled with the plugin. Set `BORROWED_SETUPS_OFFLINE=1` to never download.
 
 ## How suggestions are ranked
 
@@ -32,6 +38,6 @@ Matching runs on your computer against a copy of the directory bundled with the 
 
 ## Updating the data
 
-The directory lives in `plugins/borrowed-setups/skills/find-a-setup/data/`, copied from the site's `data/people.json` and `data/skills.json`. Copy them again and bump `version` in `plugin.json` when the directory changes.
+The plugin refreshes the directory from the live site daily, so data changes need no new release. The bundled fallback lives in `plugins/borrowed-setups/skills/find-a-setup/data/`. Refresh it now and then, and bump `version` in `plugin.json` when the code changes. Users get code updates with `claude plugin update borrowed-setups@borrowed-setups`.
 
 Not affiliated with Anthropic or with anyone listed.
