@@ -1,0 +1,12 @@
+{
+  "name": "borrowed-setups",
+  "owner": { "name": "Borrowed setups" },
+  "metadata": { "description": "Find Claude skills and setups from credible people, ranked by evidence that they help." },
+  "plugins": [
+    {
+      "name": "borrowed-setups",
+      "source": "./plugins/borrowed-setups",
+      "description": "Ask Claude for a skill or setup for a task and get two or three credible options, with evidence, honest takes and install commands you run yourself."
+    }
+  ]
+}

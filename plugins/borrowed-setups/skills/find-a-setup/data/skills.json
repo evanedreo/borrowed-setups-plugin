@@ -1,0 +1,20 @@
+[
+  {"name": "impeccable", "repo": "pbakaus/impeccable", "about": "Design vocabulary for agents: name a move like polish or quieter and it runs the playbook, plus a detector for generic AI-looking UI.", "install": "npx impeccable install"},
+  {"name": "humanizer", "repo": "blader/humanizer", "about": "Edits text to strip the common signs of AI writing.", "install": "npx skills add blader/humanizer"},
+  {"name": "copywriting", "repo": "coreyhaines31/marketingskills", "about": "Conversion-focused copy for pages, emails and ads, part of a larger marketing kit.", "install": "npx skills add coreyhaines31/marketingskills"},
+  {"name": "last30days", "repo": "mvanhorn/last30days-skill", "about": "Researches what people said about a topic on social platforms in the past 30 days.", "install": "npx skills add mvanhorn/last30days-skill -g"},
+  {"name": "diagram-design", "repo": "cathrynlavery/diagram-design", "about": "Clean, on-brand diagrams, with import from Mermaid, draw.io and Excalidraw.", "install": "npx skills add cathrynlavery/diagram-design"},
+  {"name": "create-prd", "repo": "phuryn/pm-skills", "about": "Drafts a product requirements document, one of many product-management skills.", "install": "claude plugin marketplace add phuryn/pm-skills"},
+  {"name": "grill-me", "repo": "mattpocock/skills", "about": "Interviews you hard until a plan has no open questions. His most popular skill.", "install": "npx skills@latest add mattpocock/skills"},
+  {"name": "brainstorming", "repo": "obra/superpowers", "about": "Draws out what you actually want and writes a spec before any build work starts.", "install": "/plugin install superpowers@claude-plugins-official"},
+  {"name": "systematic-debugging", "repo": "obra/superpowers", "about": "Finds the root cause in four phases before proposing a fix.", "install": "/plugin install superpowers@claude-plugins-official"},
+  {"name": "test-driven-development", "repo": "obra/superpowers", "about": "Enforces red, green, refactor before any implementation code is written.", "install": "/plugin install superpowers@claude-plugins-official"},
+  {"name": "/office-hours", "repo": "garrytan/gstack", "about": "Challenges how you framed the problem, then writes a design doc.", "install": ""},
+  {"name": "/qa", "repo": "garrytan/gstack", "about": "Tests in a real browser, reproduces and fixes bugs, and adds regression tests.", "install": ""},
+  {"name": "/gstack-ship", "repo": "garrytan/gstack", "about": "Runs tests and a review panel, then opens a PR showing what was checked. Formerly /ship.", "install": ""},
+  {"name": "adversarial-review", "repo": "poteto/noodle", "about": "Has reviewers on the opposite model attack the work, then returns a combined verdict.", "install": ""},
+  {"name": "skill-creator", "repo": "anthropics/skills", "about": "Creates, edits and evaluates new skills, so you can write your own.", "install": "/plugin install example-skills@anthropic-agent-skills"},
+  {"name": "frontend-design", "repo": "anthropics/skills", "about": "Steers UI work away from template looks toward a distinctive visual design.", "install": "/plugin install example-skills@anthropic-agent-skills"},
+  {"name": "pdf · docx · xlsx · pptx", "repo": "anthropics/skills", "about": "Read, create and edit PDF, Word, Excel and PowerPoint files.", "install": "/plugin install document-skills@anthropic-agent-skills"},
+  {"name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "about": "Four coding principles inspired by Andrej Karpathy, as one skill.", "install": "/plugin install andrej-karpathy-skills@karpathy-skills"}
+]
