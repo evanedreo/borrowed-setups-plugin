@@ -652,5 +652,91 @@
   "q": "is there a skill for planning vacations",
   "mode": "ask",
   "expect": []
+ },
+ {
+  "q": "draft email to client",
+  "mode": "task",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "write cold email",
+  "mode": "task",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "make slides",
+  "mode": "task",
+  "expect": [
+   "op7418",
+   "JimLiu",
+   "anthropics"
+  ]
+ },
+ {
+  "q": "make me a logo",
+  "mode": "task",
+  "expect": [
+   "viettranx",
+   "alchaincyf",
+   "pbakaus"
+  ]
+ },
+ {
+  "q": "fix my landing page design",
+  "mode": "task",
+  "expect": [
+   "Leonxlnx",
+   "pbakaus",
+   "viettranx",
+   "emilkowalski"
+  ]
+ },
+ {
+  "q": "review this PR",
+  "mode": "task",
+  "expect": [
+   "dcramer",
+   "t3dotgg",
+   "garrytan",
+   "steipete",
+   "kentcdodds",
+   "obra"
+  ]
+ },
+ {
+  "q": "i want to send email to this can u help me to draft",
+  "mode": "task",
+  "expect": [
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "ok",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "push it",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "merge 28 and 29",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "fix this as well",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "u do it",
+  "mode": "task",
+  "expect": []
  }
 ]

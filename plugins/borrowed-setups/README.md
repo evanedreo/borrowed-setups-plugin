@@ -4,10 +4,14 @@ Ask Claude for a skill or setup for a task, and get two or three credible option
 
 ## Install
 
+In a terminal:
+
+```bash
+claude plugin marketplace add evanedreo/borrowed-setups-plugin
+claude plugin install borrowed-setups@borrowed-setups
 ```
-/plugin marketplace add evanedreo/borrowed-setups-plugin
-/plugin install borrowed-setups@borrowed-setups
-```
+
+Then start a new Claude Code session: sessions already open keep the old version. It works in the Claude Code terminal and in the desktop app's Code tab, not in regular Claude chats.
 
 ## Use
 
@@ -38,13 +42,10 @@ This keeps the judgment with Claude without loading the whole directory into eve
 
 ## Tests
 
-- `python3 tests/run_tests.py` checks about 90 everyday requests, written in different ways, so that every listed setup lands on the shortlist for the requests it fits. It runs free and offline, and runs on GitHub on every change and daily against the live directory (`--live`).
-- `python3 tests/ai_eval.py` runs each request through a real Claude Code session and checks Claude's final tip, or that it gave none. Each session gets an empty folder and no connectors. This uses real usage: about $4 for all 59 requests.
+- `python3 tests/run_tests.py` checks about 100 everyday requests, written in different ways, so that every listed setup lands on the shortlist for the requests it fits. It runs free and offline, and runs on GitHub on every change and daily against the live directory (`--live`).
+- `python3 tests/ai_eval.py` runs each request through a real Claude Code session and checks Claude's final tip, or that it gave none. Each session gets an empty folder and no connectors. This uses real usage: about $3 for all 71 requests.
 
-Latest AI run (Claude Sonnet 5.5, 59 everyday requests):
-- 46 passed.
-- None of the 16 requests that shouldn't get a tip got one.
-- Every miss was a skipped tip, never a wrong one. Most were requests that refer to something not included, like "this paragraph" or "my pull request", so Claude asked for it first.
+Latest AI run (Claude Sonnet 5.5, 71 everyday requests, December 2026): all 71 passed. The 51 that a listed setup fits got a fitting tip, and the 20 others got none. Claude's judgment varies a little between runs, so expect an occasional miss.
 
 ## How suggestions are ranked
 

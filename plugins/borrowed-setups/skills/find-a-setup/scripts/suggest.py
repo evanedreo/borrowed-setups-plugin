@@ -108,6 +108,7 @@ SYNONYMS = {
     "xiaohongshu": ["xhs", "media"], "wechat": ["media"], "screenshot": ["design", "store"],
     "mermaid": ["diagram", "diagrams"], "flowchart": ["diagram", "diagrams"], "architecture": ["diagram"],
     "chart": ["diagram"], "modal": ["animation", "motion"], "transition": ["animation", "motion"],
+    "logo": ["brand", "design"], "branding": ["brand", "design"], "banner": ["design"],
     "smart": [], "contract": [], "solidity": ["security", "smart-contract"], "pentest": ["security"],
     "cicd": ["ci", "cd"], "pipeline": ["ci"], "kubernetes": ["infrastructure", "cloud"], "terraform": ["infrastructure", "cloud"],
     "react-native": ["expo", "mobile"], "durable": ["cloudflare"],
@@ -125,7 +126,7 @@ STOP = set("a an the and or for to of in on with my me i is are be it this that 
            "so about say says turn doesnt dont ai sure just really very lot can you your yours into from will would "
            "could should please pls our us we them their there here now then than too also all every one two its was "
            "were been has have had not no yes ok okay hey hi im let lets give show tell know try keep go put take onto "
-           "out up down over under again something anything stuff guy someone somebody which where when why these "
+           "out up down over under again something anything stuff well as at by if but he she his her am did done because while guy someone somebody which where when why these "
            "those tool tools nice cool great".split())
 
 

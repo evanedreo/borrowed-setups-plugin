@@ -62,7 +62,7 @@ def main():
     cases = [c for c in json.loads((ROOT / "tests/cases.json").read_text())
              if c["mode"] == "task" and a.only.lower() in c["q"].lower()]
     workdir = tempfile.mkdtemp()
-    log = open(Path(tempfile.gettempdir()) / "borrowed-setups-ai-eval.jsonl", "w")
+    log = tempfile.NamedTemporaryFile("w", prefix="borrowed-setups-ai-eval-", suffix=".jsonl", delete=False)
     fails, cost = [], 0.0
     with ThreadPoolExecutor(a.jobs) as ex:
         for case, tip, reply, c in ex.map(lambda c: run(c, a.model, workdir), cases):

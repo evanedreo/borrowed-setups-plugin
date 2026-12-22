@@ -24,7 +24,7 @@ if not live:
 import suggest  # noqa: E402
 if not live:
     suggest.CACHE = Path(tempfile.mkdtemp())  # ignore any downloaded copy
-from tip_hook import candidates  # noqa: E402
+from tip_hook import candidates, tips_given  # noqa: E402
 
 people = suggest.load("people.json")
 handle = {p["repo"]: p["handle"] for p in people}
@@ -54,9 +54,31 @@ for c in cases:
     if not ok:
         fails.append(q)
 
+# Automated messages must never trigger a shortlist, whatever they mention.
+ask = "help me draft a cold email to a client"
+hook_checks = {
+    "a typed request triggers": bool(candidates(ask)),
+    "a task notification does not": not candidates(f"<task-notification><summary>{ask}</summary></task-notification>"),
+    "a system notification does not": not candidates(f"[SYSTEM NOTIFICATION - NOT USER INPUT] {ask}"),
+    "a resumed-session summary does not": not candidates(f"This session is being continued from a previous conversation. {ask}"),
+    "text after a system reminder still does": bool(candidates(f"<system-reminder>note</system-reminder> {ask}")),
+}
+log = Path(tempfile.mkdtemp()) / "t.jsonl"
+tip = "Tip: if you do this often, Corey Haines's Marketing Skills setup is built for it. Want the install command?"
+log.write_text(json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Done.\n\n" + tip}]}}) + "\n"
+               + json.dumps({"type": "user", "message": {"content": "Tip: try the Humanizer setup"}}) + "\n")
+given, count = tips_given(str(log))
+hook_checks["a tip Claude gave is remembered, and only Claude's"] = given == {"coreyhaines31/marketingskills"} and count == 1
+hook_checks["a tipped setup is not offered again"] = "coreyhaines31" not in [p["handle"] for p in candidates(ask, given)]
+for name, ok in hook_checks.items():
+    if verbose or not ok:
+        print(("PASS" if ok else "FAIL"), "[hook]", name)
+    if not ok:
+        fails.append(name)
+
 covered = {h for c in cases for h in c["expect"]}
 missing = sorted({p["handle"] for p in people} - covered)
-print(f"\n{len(cases) - len(fails)}/{len(cases)} passed. "
+print(f"\n{len(cases) + len(hook_checks) - len(fails)}/{len(cases) + len(hook_checks)} passed. "
       f"{sum(1 for c in cases if c['mode'] == 'task')} task requests, {sum(1 for c in cases if c['mode'] == 'ask')} direct asks, "
       f"{sum(1 for c in cases if not c['expect'])} that should get nothing. Data: {'live site' if live else 'bundled'}, {len(people)} people.")
 if noisy:
