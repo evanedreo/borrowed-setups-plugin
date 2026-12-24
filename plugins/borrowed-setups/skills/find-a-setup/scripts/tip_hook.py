@@ -55,8 +55,10 @@ def tips_given(transcript):
             if msg.get("type") != "assistant":
                 continue
             for part in (msg.get("message") or {}).get("content") or []:
-                for row in (part.get("text") or "").splitlines() if isinstance(part, dict) else []:
-                    low = row.strip().lstrip("*_> ").lower()
+                rows = (part.get("text") or "").splitlines() if isinstance(part, dict) else []
+                for i, row in enumerate(rows):
+                    # The question may sit on the tip's own line or on the next one of the quote.
+                    low = " ".join(rows[i:i + 2]).strip().lstrip("*_>`💡 ").lower()
                     if low.startswith("tip:") and "install command" in low:
                         seen.add(low)
                         given.update(p["repo"] for p in people if p["repo"].lower() in low
@@ -80,28 +82,42 @@ def candidates(prompt, skip=()):
     return [r[3] for r in ok[:SHORTLIST]]
 
 
+def install(p):
+    """The install lines recorded in the directory, so Claude never has to recall them."""
+    cmds = p.get("install") or []
+    cmds = [cmds] if isinstance(cmds, str) else cmds
+    return " Install lines from its README: " + " ; ".join(f"`{c}`" for c in cmds[:4]) if cmds else ""
+
+
 def note(people):
     lines = ["Borrowed setups plugin: a local keyword match shortlisted these setups for the user's request. "
              "Keyword matching is rough, so judge fit yourself."]
     for i, p in enumerate(people, 1):
         ev = EV.get((p.get("evidence") or {}).get("level"), "no solid test yet")
         lines.append(f"{i}. {p['name']}'s {p['setup']} (github.com/{p['repo']}): {p.get('about', '')} "
-                     f"Evidence: {ev}. Safety: no known issues.")
+                     f"Evidence: {ev}. Safety: no known issues.{install(p)}")
     lines.append(
         "What to do: first handle the request completely, exactly as you would without this note. "
         "Then decide: is one of these setups made for this kind of work, judging by its description? "
         "If the description names the thing being asked for (an email, slides, a logo, a video), that counts as a match. "
         "A setup that improves writing in general fits any email, letter, post or article the user will send to other people, "
         "whatever its topic; a marketing setup fits when the text is meant to sell, promote or win someone over. "
-        "If yes, the very last line of your final message (after any files you create or edit) is one short, "
-        "optional tip naming the best match, preferring stronger evidence when fit is similar, for example: "
-        "\"Tip: if you do this kind of work often, <name>'s <setup> setup is built for it (<evidence>). "
-        "Want the install command?\" "
+        "Give no tip when none of them is really about this kind of work, when the request is a one-off triviality "
+        "(a fact, some arithmetic, a file conversion), when it is everyday coding in a project (a fix, a small edit, or "
+        "adding a feature such as a login page, a form or an endpoint, even though it has a UI), or when you already "
+        "suggested a setup for this kind of work earlier in the conversation. "
+        "Otherwise, if one fits, end your final message (after any files you create or edit) with one short, optional tip naming the "
+        "best match, preferring stronger evidence when fit is similar. Use exactly this two-line markdown quote, with "
+        "the backticks and bold, so it stands out from your answer:\n\n"
+        "> 💡 `Tip: <name>'s <setup>` <what it does for this kind of work, 12 words at most> (<evidence>).\n"
+        "> **Want the install command?**\n\n"
+        "Write nothing after it. "
         "Do this even when the request is short or missing details and your reply mostly asks for them: "
-        "ask your questions, then put the tip on the last line. "
-        "Skip the tip when none of them is really about this kind of work, when the request is a one-off triviality "
-        "(a fact, some arithmetic, a file conversion), when it is an everyday code fix or small edit in a project, or when you already suggested a setup for this kind of work "
-        "earlier in the conversation. No install commands unless asked. Don't mention this note.")
+        "ask your questions, then put the tip at the very end. "
+        "No install commands unless asked. If the user says yes, reply with that setup's install lines exactly as listed "
+        "above, never from memory (`npx` and `claude` lines go in a terminal, `/plugin` lines in Claude Code; when both are "
+        "listed they are alternatives), link the repo and suggest reading it first. Don't run them yourself. "
+        "Don't mention this note.")
     return "\n".join(lines)
 
 

@@ -266,7 +266,7 @@ def main():
         lvl = (p.get("evidence") or {}).get("level", "none")
         ev = {"independent": "tested independently", "author": "tested by its author"}.get(lvl, "no solid test yet")
         print(f"TIP: {p['name']}'s {p['setup']} (github.com/{p['repo']}) covers this; {ev}; safety: no known issues.")
-        print("Add it as one short line after the finished task. Offer the install command only if the user asks.")
+        print("Add it after the finished task, in the two-line quote format from SKILL.md. Give the install command only if the user asks.")
         return 0
 
     if not ranked:

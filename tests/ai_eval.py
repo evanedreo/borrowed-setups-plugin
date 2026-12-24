@@ -4,6 +4,7 @@ with this plugin loaded (and any installed copy disabled), then check Claude's t
 
   expect non-empty -> the reply ends with a tip naming one of the expected setups
   expect empty     -> no tip
+  any tip          -> uses the highlighted format
 
 Costs real usage: roughly $0.12 per request on Opus 5.6 (about $10 for all of them). Usage:
   python3 tests/ai_eval.py [--model claude-opus-5-6] [--jobs 10] [--only TEXT]
@@ -75,6 +76,8 @@ def main():
                 ok = (not tip) if not case["expect"] else any(h in case["expect"] for h in got)
                 if any(h in case.get("never", []) for h in got):
                     ok = False
+            if tip and not re.match(r"> 💡 `Tip: [^`]+`", tip):
+                ok = False  # the highlighted format, so it is easy to see
             print(f"{'PASS' if ok else 'FAIL'}  {case['q']}\n      expected {case['expect'] or 'no tip'}; "
                   f"tip: {tip or '(none)'}", flush=True)
             if not ok:

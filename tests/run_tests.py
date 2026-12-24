@@ -24,7 +24,7 @@ if not live:
 import suggest  # noqa: E402
 if not live:
     suggest.CACHE = Path(tempfile.mkdtemp())  # ignore any downloaded copy
-from tip_hook import candidates, tips_given  # noqa: E402
+from tip_hook import candidates, note, tips_given  # noqa: E402
 
 people = suggest.load("people.json")
 handle = {p["repo"]: p["handle"] for p in people}
@@ -69,7 +69,15 @@ log.write_text(json.dumps({"type": "assistant", "message": {"content": [{"type":
                + json.dumps({"type": "user", "message": {"content": "Tip: try the Humanizer setup"}}) + "\n")
 given, count = tips_given(str(log))
 hook_checks["a tip Claude gave is remembered, and only Claude's"] = given == {"coreyhaines31/marketingskills"} and count == 1
+styled = "> 💡 `Tip: Siqi Chen's Humanizer` makes drafts sound human (tested independently).\n> **Want the install command?**"
+log.write_text(json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Done.\n\n" + styled}]}}, ensure_ascii=False) + "\n")
+hook_checks["a tip in the highlighted format is remembered"] = tips_given(str(log)) == ({"blader/humanizer"}, 1)
 hook_checks["a tipped setup is not offered again"] = "coreyhaines31" not in [p["handle"] for p in candidates(ask, given)]
+for p in people:
+    cmds = p.get("install") or []
+    if cmds and (cmds if isinstance(cmds, str) else cmds[0]) not in note([p]):
+        hook_checks[f"install command for {p['handle']} is passed along"] = False
+hook_checks.setdefault("checked install commands are passed along", "npx skills add blader/humanizer" in note([p for p in people if p["handle"] == "blader"]))
 for name, ok in hook_checks.items():
     if verbose or not ok:
         print(("PASS" if ok else "FAIL"), "[hook]", name)

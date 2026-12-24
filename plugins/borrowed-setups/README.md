@@ -23,7 +23,8 @@ Just ask, for example:
 
 It also helps while you work. When you ask Claude to do something a listed setup is built for, such as drafting an outreach email, making a blog post sound human, or designing a landing page, Claude does the task in full and then adds one optional line:
 
-> Tip: if you write emails like this often, Corey Haines's Marketing Skills setup is built for it (tested by its author). Want the install command?
+> 💡 `Tip: Corey Haines's Marketing Skills` has ready-made skills for outreach and cold emails (tested by its author).
+> **Want the install command?**
 
 Tips appear only for a strong match with no open security report. You get at most one tip per setup and two per session, and none for quick questions or everyday coding. To turn tips off, set `BORROWED_SETUPS_TIPS=off` in your environment.
 

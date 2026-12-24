@@ -21,7 +21,11 @@ Recommend at most three setups from the Borrowed setups directory that fit what 
    ```
 
 3. If it prints `NO TIP`, say nothing about setups at all.
-4. If it prints `TIP:`, end your reply with one short line, set apart, for example: "Tip: if you write outreach often, Corey Haines's Marketing Skills setup covers this (tested by its author). Want the install command?" One line, no list, no install commands unless asked.
+4. If it prints `TIP:`, end your reply with this two-line quote, keeping the backticks and bold so it stands out. No list, no install commands unless asked.
+
+   > 💡 `Tip: Corey Haines's Marketing Skills` has ready-made skills for outreach and cold emails (tested by its author).
+   > **Want the install command?**
+
 5. Tip once per topic per session. If the user declines or ignores it, don't tip on that topic again.
 
 ## Steps
