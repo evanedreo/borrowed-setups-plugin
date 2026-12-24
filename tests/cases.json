@@ -284,6 +284,7 @@
   "q": "I want to send an email to a potential client, a bakery owner, offering to redo their website. can you help me draft it?",
   "mode": "task",
   "expect": [
+   "blader",
    "coreyhaines31"
   ]
  },
@@ -657,6 +658,7 @@
   "q": "draft email to client",
   "mode": "task",
   "expect": [
+   "blader",
    "coreyhaines31"
   ]
  },
@@ -664,6 +666,7 @@
   "q": "write cold email",
   "mode": "task",
   "expect": [
+   "blader",
    "coreyhaines31"
   ]
  },
@@ -711,6 +714,7 @@
   "q": "i want to send email to this can u help me to draft",
   "mode": "task",
   "expect": [
+   "blader",
    "coreyhaines31"
   ]
  },
@@ -736,6 +740,45 @@
  },
  {
   "q": "u do it",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "i want to send email to a client about a late invoice, can u help me draft",
+  "mode": "task",
+  "expect": [
+   "blader"
+  ]
+ },
+ {
+  "q": "help me write an email to my landlord about the broken heater",
+  "mode": "task",
+  "expect": [
+   "blader"
+  ]
+ },
+ {
+  "q": "can you write a letter to my kid's school explaining the absence",
+  "mode": "task",
+  "expect": [
+   "blader"
+  ]
+ },
+ {
+  "q": "draft a reply email to a customer who wants a refund",
+  "mode": "task",
+  "expect": [
+   "blader",
+   "coreyhaines31"
+  ]
+ },
+ {
+  "q": "add an email field to my signup form and validate it",
+  "mode": "task",
+  "expect": []
+ },
+ {
+  "q": "fix the function that sends the welcome email, it throws a TypeError",
   "mode": "task",
   "expect": []
  }

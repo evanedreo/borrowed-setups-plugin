@@ -43,9 +43,9 @@ This keeps the judgment with Claude without loading the whole directory into eve
 ## Tests
 
 - `python3 tests/run_tests.py` checks about 100 everyday requests, written in different ways, so that every listed setup lands on the shortlist for the requests it fits. It runs free and offline, and runs on GitHub on every change and daily against the live directory (`--live`).
-- `python3 tests/ai_eval.py` runs each request through a real Claude Code session and checks Claude's final tip, or that it gave none. Each session gets an empty folder and no connectors. This uses real usage: about $3 for all 71 requests.
+- `python3 tests/ai_eval.py` runs each request through a real Claude Code session and checks Claude's final tip, or that it gave none. Each session gets an empty folder and no connectors. This uses real usage: about $10 for all 77 requests on Opus 5.6.
 
-Latest AI run (Claude Sonnet 5.5, 71 everyday requests, December 2026): all 71 passed. The 51 that a listed setup fits got a fitting tip, and the 20 others got none. Claude's judgment varies a little between runs, so expect an occasional miss.
+Latest AI run (Claude Opus 5.6, 77 everyday requests, December 2026): all 77 passed. The 55 that a listed setup fits got a fitting tip, and the 22 others got none. Claude's judgment varies a little between runs, so expect an occasional miss.
 
 ## How suggestions are ranked
 

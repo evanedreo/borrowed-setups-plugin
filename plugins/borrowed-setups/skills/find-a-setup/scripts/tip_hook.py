@@ -91,6 +91,8 @@ def note(people):
         "What to do: first handle the request completely, exactly as you would without this note. "
         "Then decide: is one of these setups made for this kind of work, judging by its description? "
         "If the description names the thing being asked for (an email, slides, a logo, a video), that counts as a match. "
+        "A setup that improves writing in general fits any email, letter, post or article the user will send to other people, "
+        "whatever its topic; a marketing setup fits when the text is meant to sell, promote or win someone over. "
         "If yes, the very last line of your final message (after any files you create or edit) is one short, "
         "optional tip naming the best match, preferring stronger evidence when fit is similar, for example: "
         "\"Tip: if you do this kind of work often, <name>'s <setup> setup is built for it (<evidence>). "

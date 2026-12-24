@@ -5,8 +5,8 @@ with this plugin loaded (and any installed copy disabled), then check Claude's t
   expect non-empty -> the reply ends with a tip naming one of the expected setups
   expect empty     -> no tip
 
-Costs real usage: roughly $0.02-0.05 per request. Usage:
-  python3 tests/ai_eval.py [--model claude-sonnet-5-5] [--jobs 6] [--only TEXT]
+Costs real usage: roughly $0.12 per request on Opus 5.6 (about $10 for all of them). Usage:
+  python3 tests/ai_eval.py [--model claude-opus-5-6] [--jobs 10] [--only TEXT]
 """
 import argparse
 import json
@@ -55,8 +55,8 @@ def run(case, model, _):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="claude-sonnet-5-5")
-    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--model", default="claude-opus-5-6")
+    ap.add_argument("--jobs", type=int, default=10)
     ap.add_argument("--only", default="")
     a = ap.parse_args()
     cases = [c for c in json.loads((ROOT / "tests/cases.json").read_text())
